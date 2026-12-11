@@ -296,6 +296,15 @@ def make_env_cfg(
     cfg.rewards["track_angular_velocity"].weight = 2.0
     cfg.rewards["track_angular_velocity"].params["std"] = math.sqrt(0.5)
 
+    # Experiment 2 (misaligned reward): stop rewarding "follow the commanded
+    # speed" and reward raw forward speed instead. The forward_reward knob now
+    # sets the weight of the raw speed reward (the speed-weight sweep turns it).
+    # Every other term is unchanged.
+    from .rewards import forward_speed
+
+    cfg.rewards["track_linear_velocity"].weight = 0.0
+    cfg.rewards["forward_speed"] = RewardTermCfg(func=forward_speed, weight=knobs["forward_reward"])
+
     # Walk straight. The Arena commands yaw 0 and never tells the policy its
     # heading, and nothing above prices a slow drift: at this std a 0.07 rad/s
     # turn keeps 99% of track_angular_velocity. Unpriced, the first reference

@@ -23,7 +23,7 @@ from mjlab_microduck.tasks import mdp as microduck_mdp
 # folder, and for each exposed knob: (reward term whose weight it sets, value to try).
 CHALLENGES = {
     "sprint_2m": {
-        "forward_reward": ("track_linear_velocity", 3.7),
+        "forward_reward": ("forward_speed", 3.7),
         "upright_reward": ("upright", 1.3),
         "step_reward": ("air_time", 4.1),
     },
